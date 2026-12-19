@@ -1,0 +1,29 @@
+{
+  "archive": "AssetRipper_win_x64.zip",
+  "archive_bytes": 44439367,
+  "archive_sha256": "9a7ef0e7c5c3ea5b90b4e6d855e2d98d5f7ec8c3f9e26fccbc194c6a7b01baf7",
+  "source": "User-provided archive identified by user as AssetRipper 2.0.0 Windows x64",
+  "release_url": "https://github.com/AssetRipper/AssetRipper/releases/tag/2.0.0",
+  "official_hash_independently_verified": false,
+  "files": {
+    "AssetRipper.GUI.Free.exe": {
+      "bytes": 130120704,
+      "sha256": "58bb4c6a78507d77ea115db236ae7286b097979fba7f77aa247c16a471499fff",
+      "machine": "AMD64 (0x8664)",
+      "file_version": "2.0.0.0",
+      "product_version": "2.0.0.0",
+      "version_basis": "outer PE .rsrc VS_FIXEDFILEINFO"
+    },
+    "capstone.dll": {
+      "bytes": 5596672,
+      "sha256": "f03321188a1615d044314b1183dcd9a7ffda09286c31c369d109165d4892dcbb",
+      "machine": "AMD64 (0x8664)"
+    },
+    "compile_time.txt": {
+      "bytes": 29,
+      "sha256": "1d2aaa7eda0713a637dcfce83bcaeef265f293c4dfe36ab4c057a036e1f07bb4"
+    }
+  },
+  "license_source": "SCSP-Resource-Downloader v0.1.8 source/tools/AssetRipper/LICENSE (GPL-3.0 text)",
+  "native_execution_verified": false
+}

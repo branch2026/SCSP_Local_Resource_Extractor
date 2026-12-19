@@ -1,0 +1,38 @@
+# Project-local Python environment
+.venv/
+venv/
+env/
+
+# Python generated files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Logs and local exports
+*.log
+logs/
+exports/
+SCSP_Local_Resource_Extractor_Exports/
+
+# Local/native build products and game input/output (do not commit)
+source/image_viewer_native/*.exe
+source/image_viewer_native/*.obj
+source/upstream/tools/**/*.exe
+source/upstream/tools/**/*.dll
+tools/ListenPlayer/
+source/listen_player/bin/
+source/listen_player/obj/
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+*.zip
+*.rar
+official-current-index.json
+scsp-index.json
+character-data.json
+wardrobe-data.json
+export-manifest.json
+song-names.json
+runway_mapping.json
+settings.json

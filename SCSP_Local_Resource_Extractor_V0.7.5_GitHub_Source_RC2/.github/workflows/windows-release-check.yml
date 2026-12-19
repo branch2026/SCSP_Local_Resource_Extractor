@@ -1,0 +1,70 @@
+name: Windows release candidate checks
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_helpers:
+        description: Build optional native viewer and NAudio helper (no publication)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  windows-check:
+    runs-on: windows-2022
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          architecture: 'x64'
+      - name: Install using original project setup
+        shell: cmd
+        run: echo.|Setup_Optional_Dependencies.bat
+      - name: Verify project dependencies
+        shell: pwsh
+        run: |
+          .\.venv\Scripts\python.exe -c "import sys, tkinter, PIL, UnityPy, lz4.frame, cryptography; assert sys.prefix != sys.base_prefix; print(sys.version)"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Fresh user configuration smoke check
+        shell: pwsh
+        run: |
+          .\.venv\Scripts\python.exe .\release_tools\clean_startup_probe.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Launcher static and page behavior checks
+        shell: pwsh
+        run: |
+          .\.venv\Scripts\python.exe -m unittest discover -s tests -p test_environment_scripts.py -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          .\.venv\Scripts\python.exe -m unittest discover -s tests -p test_v075_page.py -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Optional native build
+        if: inputs.build_helpers
+        shell: cmd
+        run: call Build_Image_Viewer.bat
+      - uses: actions/setup-dotnet@v4
+        if: inputs.build_helpers
+        with:
+          dotnet-version: '9.0.x'
+      - name: Optional listener build
+        if: inputs.build_helpers
+        shell: pwsh
+        run: |
+          dotnet publish source/listen_player/SCSPListenPlayer.csproj -c Release -r win-x64 --self-contained false -o tools/ListenPlayer
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (!(Test-Path source/image_viewer_native/SCSP_Image_Viewer.exe)) { throw "Native viewer is missing" }
+          if (!(Test-Path tools/ListenPlayer/SCSPListenPlayer.exe)) { throw "Listener is missing" }
+          $files = @(Get-Item source/image_viewer_native/SCSP_Image_Viewer.exe) + @(Get-ChildItem tools/ListenPlayer -Recurse -File)
+          $files | ForEach-Object { $hash = (Get-FileHash -Algorithm SHA256 $_.FullName).Hash; "$hash  $($_.FullName.Substring((Get-Location).Path.Length + 1))" } | Set-Content -Encoding utf8 helper-sha256.txt
+      - uses: actions/upload-artifact@v4
+        if: inputs.build_helpers
+        with:
+          name: windows-x64-helpers-not-public-release
+          path: |
+            source/image_viewer_native/SCSP_Image_Viewer.exe
+            tools/ListenPlayer/
+            helper-sha256.txt
+          if-no-files-found: error

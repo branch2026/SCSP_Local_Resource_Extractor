@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "game_version": "2.20.0",
+  "resource_version": "20006600@fixture=",
+  "records": [
+    {
+      "id": 1001,
+      "character": "01",
+      "kind": 1,
+      "resource": 128,
+      "group": "dress",
+      "models": [{"id": "root/assetbundles/m_dress_0128_01frlb_00.prefab", "name": "m_dress_0128_01frlb_00.prefab", "size": 16, "type": "prefab", "category": "dress"}],
+      "textures": [],
+      "appearance_prefabs": [],
+      "materials": [],
+      "icon": "root/assetbundles/product_icon_24_0001001.png"
+    }
+  ],
+  "sets": []
+}
